@@ -103,6 +103,41 @@ body {
 .figure-row figcaption {
   color: #52616b;
 }
+    .figure-row img {
+  cursor: zoom-in;
+}
+
+.image-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.image-modal.is-open {
+  display: flex;
+}
+
+.image-modal img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.image-modal button {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
 
 table {
   width: min(100%, 360px);
@@ -244,6 +279,50 @@ Stellarators produce the twist through specially shaped external coils, avoiding
 </ul>
       </pre>
     </p>
+  
+
+<script>
+  const modal = document.createElement('div');
+  modal.className = 'image-modal';
+  modal.setAttribute('aria-hidden', 'true');
+
+  const enlargedImage = document.createElement('img');
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.textContent = '×';
+  closeButton.setAttribute('aria-label', 'Close enlarged image');
+
+  modal.append(enlargedImage, closeButton);
+  document.body.appendChild(modal);
+
+  function closeImage() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.figure-row img').forEach(image => {
+    image.addEventListener('click', () => {
+      enlargedImage.src = image.src;
+      enlargedImage.alt = image.alt;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  modal.addEventListener('click', event => {
+    if (event.target === modal || event.target === closeButton) {
+      closeImage();
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeImage();
+  });
+</script>
+
+  
 <!-- //////////////////////////////////////////////////////////////////////////////// -->
   <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
